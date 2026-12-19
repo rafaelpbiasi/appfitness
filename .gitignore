@@ -1,0 +1,8 @@
+target/
+# Dados pessoais de saúde ficam só nesta máquina (LGPD): nunca versionar
+dados/
+*.mv.db
+*.trace.db
+.idea/
+*.iml
+.vscode/

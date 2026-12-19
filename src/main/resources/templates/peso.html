@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layout :: head('Peso')}"></head>
+<body>
+<header th:replace="~{layout :: topo(${pagina})}"></header>
+<main class="conteudo">
+    <div th:replace="~{layout :: mensagens}"></div>
+    <h1>Peso</h1>
+
+    <form th:action="@{/peso}" method="post" class="formulario compacto">
+        <div class="linha">
+            <label>Data
+                <input type="date" name="data" th:value="${hoje}" th:max="${hoje}" required>
+            </label>
+            <label>Peso (kg)
+                <input type="text" name="peso" inputmode="decimal" placeholder="72,5" required>
+            </label>
+        </div>
+        <button type="submit" class="botao principal">Registrar</button>
+        <p class="sub">Dica: pese-se no mesmo dia da semana, de manhã e em jejum.</p>
+    </form>
+
+    <section class="bloco">
+        <h2>Evolução</h2>
+        <div th:if="${#strings.isEmpty(grafico)}" class="vazio">Registre pelo menos dois pesos para ver o gráfico.</div>
+        <div th:unless="${#strings.isEmpty(grafico)}" th:utext="${grafico}"></div>
+    </section>
+
+    <section class="bloco" th:unless="${#lists.isEmpty(historico)}">
+        <h2>Histórico</h2>
+        <table class="tabela">
+            <thead><tr><th>Data</th><th>Peso</th><th><span class="sr">Ações</span></th></tr></thead>
+            <tbody>
+            <tr th:each="r : ${historico}">
+                <td th:text="${#temporals.format(r.data(), 'dd/MM/yyyy')}"></td>
+                <td th:text="${#numbers.formatDecimal(r.pesoKg(), 1, 1, 'COMMA')} + ' kg'"></td>
+                <td>
+                    <form th:action="@{/peso/{id}/excluir(id=${r.id()})}" method="post"
+                          onsubmit="return confirm('Excluir este registro?')">
+                        <button type="submit" class="botao-link">Excluir</button>
+                    </form>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </section>
+</main>
+<footer th:replace="~{layout :: rodape}"></footer>
+</body>
+</html>

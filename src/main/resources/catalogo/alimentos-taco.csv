@@ -1,0 +1,47 @@
+# Composição por 100 g. Base: Tabela Brasileira de Composição de Alimentos (TACO), 4ª ed., NEPA/UNICAMP.
+# Valores conferidos de forma aproximada: antes de publicar, revisar contra a planilha oficial da TACO.
+# id;nome;categoria;kcal;proteina;carboidrato;gordura;alergenos;origem;refeicoes;porcao_min;porcao_padrao;porcao_max;unidade;gramas_unidade
+arroz_branco;Arroz branco cozido;CARBOIDRATO;128;2.5;28.1;0.2;;VEGETAL;ALMOCO|JANTAR;50;120;300;colher de sopa;25
+arroz_integral;Arroz integral cozido;CARBOIDRATO;124;2.6;25.8;1.0;;VEGETAL;ALMOCO|JANTAR;50;120;300;colher de sopa;25
+batata_inglesa;Batata inglesa cozida;CARBOIDRATO;52;1.2;11.9;0.0;;VEGETAL;ALMOCO|JANTAR;80;200;450;;0
+batata_doce;Batata-doce cozida;CARBOIDRATO;77;0.6;18.4;0.1;;VEGETAL;ALMOCO|JANTAR;80;150;400;;0
+mandioca;Mandioca cozida;CARBOIDRATO;125;0.6;30.1;0.3;;VEGETAL;ALMOCO|JANTAR;60;120;300;;0
+cuscuz_milho;Cuscuz de milho cozido;CARBOIDRATO;113;2.2;25.3;0.7;;VEGETAL;CAFE|JANTAR;60;120;300;;0
+pao_frances;Pão francês;CARBOIDRATO;300;8.0;58.6;3.1;GLUTEN;VEGETAL;CAFE|LANCHE;50;50;150;unidade;50
+pao_integral;Pão de forma integral;CARBOIDRATO;253;9.4;49.9;3.7;GLUTEN;VEGETAL;CAFE|LANCHE;25;50;125;fatia;25
+aveia;Aveia em flocos;CARBOIDRATO;394;13.9;66.6;8.5;GLUTEN;VEGETAL;CAFE|LANCHE;15;30;90;colher de sopa;15
+feijao_carioca;Feijão carioca cozido;LEGUMINOSA;76;4.8;13.6;0.5;;VEGETAL;ALMOCO|JANTAR;60;100;200;concha;100
+feijao_preto;Feijão preto cozido;LEGUMINOSA;77;4.5;14.0;0.5;;VEGETAL;ALMOCO|JANTAR;60;100;200;concha;100
+lentilha;Lentilha cozida;LEGUMINOSA;93;6.3;16.3;0.5;;VEGETAL;ALMOCO|JANTAR;60;100;200;concha;100
+frango_peito;Peito de frango grelhado;PROTEINA;159;32.0;0;2.5;;CARNE;ALMOCO|JANTAR;80;120;250;;0
+patinho;Patinho bovino grelhado;PROTEINA;219;35.9;0;7.3;;CARNE;ALMOCO|JANTAR;80;120;220;;0
+acem_moido;Carne moída (acém) cozida;PROTEINA;212;26.7;0;10.9;;CARNE;ALMOCO|JANTAR;80;120;200;;0
+lombo_porco;Lombo de porco assado;PROTEINA;210;35.7;0;6.4;;CARNE;ALMOCO|JANTAR;80;120;220;;0
+merluza;Filé de merluza assado;PROTEINA;122;26.6;0;0.9;PEIXE;CARNE;ALMOCO|JANTAR;80;150;280;;0
+atum;Atum em conserva (drenado);PROTEINA;166;26.2;0;6.0;PEIXE;CARNE;ALMOCO|JANTAR|LANCHE;60;100;170;;0
+camarao;Camarão cozido;PROTEINA;90;19.0;0;1.0;FRUTOS_DO_MAR;CARNE;ALMOCO|JANTAR;80;150;300;;0
+ovo_cozido;Ovo cozido;PROTEINA;146;13.3;0.6;9.5;OVO;ANIMAL;CAFE|ALMOCO|LANCHE|JANTAR;50;100;150;unidade;50
+tofu;Tofu;PROTEINA;64;6.6;2.1;4.0;SOJA;VEGETAL;CAFE|ALMOCO|LANCHE|JANTAR;80;150;300;;0
+iogurte_natural;Iogurte natural;LATICINIO;51;4.1;1.9;3.0;LACTOSE;ANIMAL;CAFE|LANCHE;100;170;340;pote;170
+iogurte_desnatado;Iogurte natural desnatado;LATICINIO;41;3.8;5.8;0.3;LACTOSE;ANIMAL;CAFE|LANCHE;100;170;340;pote;170
+leite_desnatado;Leite desnatado;LATICINIO;35;3.4;4.9;0.2;LACTOSE;ANIMAL;CAFE|LANCHE;150;200;400;copo;200
+queijo_minas;Queijo minas frescal;LATICINIO;264;17.4;3.2;20.2;LACTOSE;ANIMAL;CAFE|LANCHE;30;30;90;fatia;30
+alface;Alface crespa;VEGETAL;11;1.3;1.7;0.2;;VEGETAL;ALMOCO|JANTAR;30;60;150;;0
+tomate;Tomate;VEGETAL;15;1.1;3.1;0.2;;VEGETAL;ALMOCO|JANTAR;50;80;150;;0
+brocolis;Brócolis cozido;VEGETAL;25;2.1;4.4;0.5;;VEGETAL;ALMOCO|JANTAR;50;100;200;;0
+cenoura;Cenoura crua ralada;VEGETAL;34;1.3;7.7;0.2;;VEGETAL;ALMOCO|JANTAR;30;50;120;;0
+abobrinha;Abobrinha cozida;VEGETAL;15;1.1;3.0;0.2;;VEGETAL;ALMOCO|JANTAR;50;100;200;;0
+couve;Couve-manteiga crua;VEGETAL;27;2.9;4.3;0.5;;VEGETAL;ALMOCO|JANTAR;20;40;100;;0
+beterraba;Beterraba cozida;VEGETAL;32;1.3;7.2;0.1;;VEGETAL;ALMOCO|JANTAR;40;60;150;;0
+pepino;Pepino;VEGETAL;10;0.9;2.0;0.0;;VEGETAL;ALMOCO|JANTAR;40;80;150;;0
+banana_prata;Banana-prata;FRUTA;98;1.3;26.0;0.1;;VEGETAL;CAFE|LANCHE;65;65;130;unidade;65
+maca;Maçã fuji;FRUTA;56;0.3;15.2;0.0;;VEGETAL;CAFE|LANCHE;130;130;260;unidade;130
+mamao;Mamão papaia;FRUTA;40;0.5;10.4;0.1;;VEGETAL;CAFE|LANCHE;100;150;300;;0
+laranja;Laranja-pera;FRUTA;37;1.0;8.9;0.1;;VEGETAL;CAFE|LANCHE;130;130;260;unidade;130
+morango;Morango;FRUTA;30;0.9;6.8;0.3;;VEGETAL;CAFE|LANCHE;100;150;250;;0
+melancia;Melancia;FRUTA;33;0.9;8.1;0.0;;VEGETAL;CAFE|LANCHE;150;200;350;fatia;200
+abacate;Abacate;GORDURA;96;1.2;6.0;8.4;;VEGETAL;CAFE|LANCHE;50;100;200;;0
+azeite;Azeite de oliva extravirgem;GORDURA;884;0;0;100;;VEGETAL;ALMOCO|JANTAR;5;8;15;colher de sobremesa;8
+castanha_para;Castanha-do-pará;GORDURA;643;14.5;15.1;63.5;CASTANHAS;VEGETAL;LANCHE;8;16;32;unidade;4
+castanha_caju;Castanha de caju torrada;GORDURA;570;18.5;29.1;46.3;CASTANHAS;VEGETAL;LANCHE;10;20;40;;0
+amendoim;Amendoim torrado;GORDURA;606;22.5;18.7;54.0;AMENDOIM;VEGETAL;LANCHE;10;20;40;;0

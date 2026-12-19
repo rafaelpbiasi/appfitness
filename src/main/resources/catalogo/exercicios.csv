@@ -1,0 +1,45 @@
+# Imagens: free-exercise-db (github.com/yuhonas/free-exercise-db), domínio público (Unlicense).
+# id;nome;grupo;locais;imagem;isometrico;dica
+supino_barra;Supino reto com barra;PEITO;ACADEMIA;Barbell_Bench_Press_-_Medium_Grip;false;Desça a barra até o meio do peito, com os pés firmes no chão.
+supino_halteres;Supino reto com halteres;PEITO;ACADEMIA;Dumbbell_Bench_Press;false;Desça os halteres com os cotovelos a cerca de 45 graus do corpo.
+supino_inclinado;Supino inclinado com halteres;PEITO;ACADEMIA;Incline_Dumbbell_Press;false;Banco entre 30 e 45 graus.
+crucifixo;Crucifixo com halteres;PEITO;ACADEMIA;Dumbbell_Flyes;false;Cotovelos levemente dobrados durante todo o movimento.
+flexao;Flexão de braço;PEITO;ACADEMIA|CASA;Pushups;false;Corpo reto da cabeça aos pés. Se for difícil, apoie os joelhos.
+flexao_inclinada;Flexão inclinada (mãos no sofá ou mesa);PEITO;CASA;Incline_Push-Up;false;Quanto mais alto o apoio das mãos, mais fácil.
+puxada_frontal;Puxada frontal;COSTAS;ACADEMIA;Wide-Grip_Lat_Pulldown;false;Puxe a barra até a parte de cima do peito, sem balançar o tronco.
+remada_sentada;Remada sentada no cabo;COSTAS;ACADEMIA;Seated_Cable_Rows;false;Coluna reta; leve os cotovelos para trás.
+remada_curvada;Remada curvada com barra;COSTAS;ACADEMIA;Bent_Over_Barbell_Row;false;Tronco inclinado e coluna neutra durante todo o movimento.
+remada_unilateral;Remada unilateral com halter (ou mochila);COSTAS;ACADEMIA|CASA;One-Arm_Dumbbell_Row;false;Em casa, use uma mochila com livros ou garrafas.
+barra_fixa;Barra fixa (pode ser com elástico ou máquina);COSTAS;ACADEMIA;Pullups;false;Use a máquina graviton ou elástico se ainda não conseguir sozinho.
+remada_invertida;Remada invertida (embaixo de uma mesa firme);COSTAS;CASA;Inverted_Row;false;Confirme que a mesa aguenta seu peso antes de começar.
+superman;Superman (extensão de costas no chão);COSTAS;CASA;Superman;false;Erga braços e pernas juntos e segure 2 segundos em cima.
+desenvolvimento;Desenvolvimento com halteres;OMBRO;ACADEMIA|CASA;Dumbbell_Shoulder_Press;false;Em casa, use garrafas de água. Não arqueie a lombar.
+elevacao_lateral;Elevação lateral;OMBRO;ACADEMIA|CASA;Side_Lateral_Raise;false;Suba os braços até a altura dos ombros, sem impulso.
+face_pull;Face pull na polia;OMBRO;ACADEMIA;Face_Pull;false;Puxe a corda em direção ao rosto, abrindo os cotovelos.
+rosca_barra;Rosca direta com barra;BICEPS;ACADEMIA;Barbell_Curl;false;Cotovelos parados ao lado do corpo.
+rosca_alternada;Rosca alternada com halteres;BICEPS;ACADEMIA|CASA;Dumbbell_Alternate_Bicep_Curl;false;Em casa, use garrafas ou sacolas com peso.
+rosca_martelo;Rosca martelo;BICEPS;ACADEMIA|CASA;Hammer_Curls;false;Palmas das mãos viradas uma para a outra.
+triceps_polia;Tríceps na polia;TRICEPS;ACADEMIA;Triceps_Pushdown;false;Cotovelos colados ao corpo; estenda bem os braços.
+triceps_corda;Tríceps na polia com corda;TRICEPS;ACADEMIA;Triceps_Pushdown_-_Rope_Attachment;false;Abra a corda no final do movimento.
+mergulho_banco;Mergulho no banco (ou cadeira firme);TRICEPS;ACADEMIA|CASA;Bench_Dips;false;Desça até os cotovelos ficarem em 90 graus.
+triceps_frances;Tríceps francês unilateral;TRICEPS;ACADEMIA|CASA;Dumbbell_One-Arm_Triceps_Extension;false;Mantenha o cotovelo apontando para cima.
+agachamento_barra;Agachamento livre com barra;QUADRICEPS;ACADEMIA;Barbell_Squat;false;Joelhos na direção dos pés; desça até onde mantiver a coluna neutra.
+leg_press;Leg press;QUADRICEPS;ACADEMIA;Leg_Press;false;Não tire o quadril do banco nem trave os joelhos no final.
+cadeira_extensora;Cadeira extensora;QUADRICEPS;ACADEMIA;Leg_Extensions;false;Suba controlando e desça devagar.
+agachamento_livre;Agachamento livre (peso do corpo);QUADRICEPS;CASA;Bodyweight_Squat;false;Imagine sentar numa cadeira atrás de você.
+agachamento_goblet;Agachamento goblet (halter ou mochila no peito);QUADRICEPS;ACADEMIA|CASA;Goblet_Squat;false;Segure o peso junto ao peito e mantenha o tronco ereto.
+afundo;Afundo;QUADRICEPS;ACADEMIA|CASA;Dumbbell_Lunges;false;O joelho de trás desce em direção ao chão; tronco reto.
+stiff_barra;Stiff com barra;POSTERIOR;ACADEMIA;Romanian_Deadlift;false;Quadril vai para trás; joelhos levemente dobrados; coluna neutra.
+mesa_flexora;Mesa flexora;POSTERIOR;ACADEMIA;Lying_Leg_Curls;false;Quadril encostado no banco durante todo o movimento.
+stiff_halteres;Stiff com halteres (ou mochila);POSTERIOR;ACADEMIA|CASA;Stiff-Legged_Dumbbell_Deadlift;false;Desça até sentir alongar a parte de trás da coxa.
+ponte_unilateral;Ponte de glúteo com uma perna;POSTERIOR;CASA;Single_Leg_Glute_Bridge;false;Empurre o chão com o calcanhar e suba o quadril.
+elevacao_pelvica;Elevação pélvica com barra;GLUTEO;ACADEMIA;Barbell_Hip_Thrust;false;Costas apoiadas no banco; suba até alinhar quadril e tronco.
+ponte_gluteo;Ponte de glúteo;GLUTEO;CASA;Butt_Lift_Bridge;false;Contraia os glúteos e segure 1 segundo em cima.
+gluteo_coice;Glúteo coice (quatro apoios);GLUTEO;ACADEMIA|CASA;Glute_Kickback;false;Não arqueie a lombar ao levantar a perna.
+panturrilha_pe;Panturrilha em pé na máquina;PANTURRILHA;ACADEMIA;Standing_Calf_Raises;false;Suba o máximo e desça alongando bem.
+panturrilha_degrau;Panturrilha no degrau;PANTURRILHA;ACADEMIA|CASA;Calf_Raise_On_A_Dumbbell;false;Apoie a ponta dos pés num degrau e segure em algo para equilíbrio.
+prancha;Prancha;ABDOMEN;ACADEMIA|CASA;Plank;true;Corpo reto; contraia o abdômen e não deixe o quadril cair.
+abdominal;Abdominal curto;ABDOMEN;ACADEMIA|CASA;Crunches;false;Tire só os ombros do chão, sem puxar o pescoço.
+elevacao_pernas;Elevação de pernas na barra;ABDOMEN;ACADEMIA;Hanging_Leg_Raise;false;Suba as pernas sem balançar o corpo.
+dead_bug;Dead bug;ABDOMEN;ACADEMIA|CASA;Dead_Bug;false;Lombar sempre encostada no chão.
+abdominal_reverso;Abdominal reverso;ABDOMEN;CASA;Reverse_Crunch;false;Leve os joelhos em direção ao peito tirando o quadril do chão.

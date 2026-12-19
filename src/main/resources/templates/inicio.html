@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layout :: head('Início')}"></head>
+<body>
+<header th:replace="~{layout :: topo(${pagina})}"></header>
+<main class="conteudo">
+    <div th:replace="~{layout :: mensagens}"></div>
+
+    <h1 th:text="${#strings.isEmpty(perfil.nome)} ? 'Olá!' : 'Olá, ' + ${perfil.nome} + '!'">Olá!</h1>
+    <p class="sub" th:text="'Objetivo: ' + ${perfil.objetivo.rotulo()}">Objetivo</p>
+
+    <section class="cards">
+        <a class="card destaque" th:href="@{/dieta}">
+            <span class="rotulo">Meta diária sugerida</span>
+            <span class="valor"><span th:text="${#numbers.formatInteger(meta.calorias, 1, 'POINT')}">2000</span> kcal</span>
+            <span class="detalhe">
+                P <b th:text="${meta.proteinaG}">0</b> g ·
+                C <b th:text="${meta.carboidratoG}">0</b> g ·
+                G <b th:text="${meta.gorduraG}">0</b> g
+            </span>
+            <span class="link">Ver dieta sugerida →</span>
+        </a>
+
+        <a class="card" th:href="@{/peso}">
+            <span class="rotulo">Peso atual</span>
+            <span class="valor"><span th:text="${#numbers.formatDecimal(pesoAtual, 1, 1, 'COMMA')}">70,0</span> kg</span>
+            <span class="detalhe" th:if="${variacaoTotal != null}"
+                  th:text="'Desde o início: ' + (${variacaoTotal} > 0 ? '+' : '') + ${#numbers.formatDecimal(variacaoTotal, 1, 1, 'COMMA')} + ' kg'">
+            </span>
+            <span class="detalhe" th:text="'IMC ' + ${#numbers.formatDecimal(meta.imc, 1, 1, 'COMMA')} + ' · ' + ${meta.classificacaoImc}"></span>
+            <span class="link">Registrar peso →</span>
+        </a>
+
+        <a class="card" th:href="@{/treino}">
+            <span class="rotulo">Próximo treino</span>
+            <span class="valor" th:text="${proximoTreino.nome}">Treino A</span>
+            <span class="detalhe" th:text="${proximoTreino.foco}">Corpo inteiro</span>
+            <span class="detalhe" th:text="${treinosSemana} + ' de ' + ${diasTreino} + ' treinos nesta semana'"></span>
+            <span class="link">Abrir treino →</span>
+        </a>
+
+        <div class="card">
+            <span class="rotulo">Água</span>
+            <span class="valor"><span th:text="${#numbers.formatDecimal(meta.aguaMl / 1000.0, 1, 1, 'COMMA')}">2,5</span> litros</span>
+            <span class="detalhe">Estimativa diária (35 ml por kg).</span>
+        </div>
+    </section>
+
+    <details class="explicacao">
+        <summary>Como esses números foram calculados?</summary>
+        <ul>
+            <li>Gasto em repouso (fórmula de Mifflin-St Jeor): <b th:text="${meta.taxaMetabolicaBasal}"></b> kcal.</li>
+            <li>Com seu nível de atividade: <b th:text="${meta.gastoDiario}"></b> kcal por dia.</li>
+            <li>Ajuste pelo objetivo: perder gordura −20%, manter 0%, ganhar massa +10%.</li>
+            <li>Proteína por kg conforme o objetivo; gordura em 25% das calorias; o resto em carboidratos.</li>
+        </ul>
+    </details>
+
+    <aside th:replace="~{layout :: aviso}"></aside>
+</main>
+<footer th:replace="~{layout :: rodape}"></footer>
+</body>
+</html>

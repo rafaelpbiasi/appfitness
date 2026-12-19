@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layout :: head('Perfil')}"></head>
+<body>
+<header th:replace="~{layout :: topo(${pagina})}"></header>
+<main class="conteudo">
+    <h1 th:text="${novo} ? 'Vamos começar' : 'Seu perfil'">Perfil</h1>
+    <p class="sub" th:if="${novo}">Preencha seus dados para receber sugestões de dieta e treino.</p>
+
+    <form th:action="@{/perfil}" th:object="${form}" method="post" class="formulario" novalidate>
+        <div th:if="${#fields.hasGlobalErrors()}" class="alerta erro" role="alert">
+            <p th:each="e : ${#fields.globalErrors()}" th:text="${e}"></p>
+        </div>
+
+        <fieldset>
+            <legend>Sobre você</legend>
+            <label>Nome (opcional)
+                <input type="text" th:field="*{nome}" maxlength="80" autocomplete="given-name">
+            </label>
+            <div class="linha">
+                <label>Idade
+                    <input type="number" th:field="*{idade}" min="18" max="100" inputmode="numeric" required>
+                    <small class="erro-campo" th:errors="*{idade}"></small>
+                </label>
+                <label>Sexo
+                    <select th:field="*{sexo}" required>
+                        <option value="">Escolha</option>
+                        <option th:each="s : ${sexos}" th:value="${s}" th:text="${s.rotulo()}"></option>
+                    </select>
+                    <small class="erro-campo" th:errors="*{sexo}"></small>
+                </label>
+            </div>
+            <div class="linha">
+                <label>Altura (cm)
+                    <input type="number" th:field="*{alturaCm}" min="120" max="230" step="0.5" inputmode="decimal" required>
+                    <small class="erro-campo" th:errors="*{alturaCm}"></small>
+                </label>
+                <label>Peso (kg)
+                    <input type="number" th:field="*{pesoKg}" min="30" max="300" step="0.1" inputmode="decimal" required>
+                    <small class="erro-campo" th:errors="*{pesoKg}"></small>
+                </label>
+            </div>
+            <label>Nível de atividade
+                <select th:field="*{nivelAtividade}" required>
+                    <option value="">Escolha</option>
+                    <option th:each="n : ${niveis}" th:value="${n}" th:text="${n.rotulo()}"></option>
+                </select>
+                <small class="erro-campo" th:errors="*{nivelAtividade}"></small>
+            </label>
+        </fieldset>
+
+        <fieldset>
+            <legend>Objetivo</legend>
+            <div class="opcoes">
+                <label class="opcao" th:each="o : ${objetivos}">
+                    <input type="radio" th:field="*{objetivo}" th:value="${o}">
+                    <span th:text="${o.rotulo()}"></span>
+                </label>
+            </div>
+            <small class="erro-campo" th:errors="*{objetivo}"></small>
+        </fieldset>
+
+        <fieldset>
+            <legend>Alimentação</legend>
+            <label>Preferência
+                <select th:field="*{preferencia}">
+                    <option th:each="p : ${preferencias}" th:value="${p}" th:text="${p.rotulo()}"></option>
+                </select>
+            </label>
+            <p class="rotulo-grupo">Alergias ou intolerâncias</p>
+            <div class="opcoes chips">
+                <label class="opcao" th:each="a : ${alergenos}">
+                    <input type="checkbox" th:field="*{alergias}" th:value="${a}">
+                    <span th:text="${a.rotulo()}"></span>
+                </label>
+            </div>
+            <label>Alimentos que não gosta (separe por vírgula)
+                <input type="text" th:field="*{alimentosEvitar}" placeholder="ex.: beterraba, fígado">
+                <small class="erro-campo" th:errors="*{alimentosEvitar}"></small>
+            </label>
+        </fieldset>
+
+        <fieldset>
+            <legend>Treino</legend>
+            <div class="linha">
+                <label>Dias por semana
+                    <select th:field="*{diasTreino}">
+                        <option th:each="d : ${#numbers.sequence(2, 6)}" th:value="${d}" th:text="${d} + ' dias'"></option>
+                    </select>
+                </label>
+                <label>Onde treina
+                    <select th:field="*{localTreino}">
+                        <option th:each="l : ${locais}" th:value="${l}" th:text="${l.rotulo()}"></option>
+                    </select>
+                </label>
+            </div>
+            <label>Experiência
+                <select th:field="*{experiencia}">
+                    <option th:each="e : ${experiencias}" th:value="${e}" th:text="${e.rotulo()}"></option>
+                </select>
+            </label>
+        </fieldset>
+
+        <aside th:replace="~{layout :: aviso}"></aside>
+        <button type="submit" class="botao principal" th:text="${novo} ? 'Ver minhas sugestões' : 'Salvar'">Salvar</button>
+    </form>
+</main>
+<footer th:replace="~{layout :: rodape}"></footer>
+</body>
+</html>

@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head th:fragment="head(titulo)">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#0f766e">
+    <title th:text="${titulo} + ' · AppFitness'">AppFitness</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+
+<header th:fragment="topo(pagina)" class="topo">
+    <a th:href="@{/}" class="marca">AppFitness</a>
+    <nav class="menu" aria-label="Menu principal">
+        <a th:href="@{/}" th:classappend="${pagina == 'inicio'} ? 'ativo'">Início</a>
+        <a th:href="@{/dieta}" th:classappend="${pagina == 'dieta'} ? 'ativo'">Dieta</a>
+        <a th:href="@{/treino}" th:classappend="${pagina == 'treino'} ? 'ativo'">Treino</a>
+        <a th:href="@{/peso}" th:classappend="${pagina == 'peso'} ? 'ativo'">Peso</a>
+        <a th:href="@{/resumo}" th:classappend="${pagina == 'resumo'} ? 'ativo'">Resumo</a>
+        <a th:href="@{/perfil}" th:classappend="${pagina == 'perfil'} ? 'ativo'">Perfil</a>
+    </nav>
+</header>
+
+<div th:fragment="mensagens">
+    <p th:if="${mensagem}" class="alerta sucesso" role="status" th:text="${mensagem}"></p>
+    <p th:if="${erro}" class="alerta erro" role="alert" th:text="${erro}"></p>
+</div>
+
+<aside th:fragment="aviso" class="aviso" role="note">
+    <strong>Isto é uma sugestão, não uma prescrição.</strong>
+    Os valores são estimativas automáticas. Antes de mudar sua alimentação, procure um
+    <strong>nutricionista</strong>; antes de começar ou mudar seus treinos, procure um
+    <strong>educador físico</strong>. Se tiver alguma condição de saúde, fale também com seu médico.
+</aside>
+
+<footer th:fragment="rodape" class="rodape">
+    <p>Seus dados ficam só neste computador. Alimentos: Tabela TACO (NEPA/UNICAMP).
+        Imagens de exercícios: free-exercise-db (domínio público).</p>
+</footer>
+
+</body>
+</html>

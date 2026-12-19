@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layout :: head('Resumo mensal')}"></head>
+<body>
+<header th:replace="~{layout :: topo(${pagina})}"></header>
+<main class="conteudo">
+    <h1>Resumo mensal</h1>
+    <nav class="navegar-mes" aria-label="Escolher mês">
+        <a th:href="@{/resumo(mes=${anterior})}" aria-label="Mês anterior">‹</a>
+        <span th:text="${titulo}">mês</span>
+        <a th:if="${seguinte != null}" th:href="@{/resumo(mes=${seguinte})}" aria-label="Mês seguinte">›</a>
+        <span th:if="${seguinte == null}" class="desativado">›</span>
+    </nav>
+
+    <section class="cards">
+        <div class="card">
+            <span class="rotulo">Variação de peso</span>
+            <span class="valor" th:if="${resumo.temPeso()}"
+                  th:text="(${resumo.variacaoKg()} > 0 ? '+' : '') + ${#numbers.formatDecimal(resumo.variacaoKg(), 1, 1, 'COMMA')} + ' kg'"></span>
+            <span class="valor" th:unless="${resumo.temPeso()}">—</span>
+            <span class="detalhe" th:if="${resumo.temPeso()}"
+                  th:text="${#numbers.formatDecimal(resumo.pesoInicial(), 1, 1, 'COMMA')} + ' → ' + ${#numbers.formatDecimal(resumo.pesoFinal(), 1, 1, 'COMMA')} + ' kg · ' + ${resumo.registrosPeso()} + ' registro(s)'"></span>
+        </div>
+        <div class="card">
+            <span class="rotulo">Treinos</span>
+            <span class="valor" th:text="${resumo.treinosFeitos()} + ' / ' + ${resumo.treinosPlanejados()}"></span>
+            <div class="barra" role="progressbar" th:attr="aria-valuenow=${resumo.aderenciaTreinoPct()}" aria-valuemin="0" aria-valuemax="100">
+                <span th:style="'width:' + ${resumo.aderenciaTreinoPct()} + '%'"></span>
+            </div>
+            <span class="detalhe" th:text="${resumo.aderenciaTreinoPct()} + '% do planejado'"></span>
+        </div>
+    </section>
+
+    <section class="bloco">
+        <h2>Destaques</h2>
+        <ul><li th:each="d : ${resumo.destaques()}" th:text="${d}"></li></ul>
+        <h2>Próximo passo</h2>
+        <p th:text="${resumo.proximoPasso()}"></p>
+    </section>
+
+    <aside th:replace="~{layout :: aviso}"></aside>
+</main>
+<footer th:replace="~{layout :: rodape}"></footer>
+</body>
+</html>

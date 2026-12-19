@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layout :: head('Dieta')}"></head>
+<body>
+<header th:replace="~{layout :: topo(${pagina})}"></header>
+<main class="conteudo">
+    <h1>Sugestão de dieta</h1>
+    <aside th:replace="~{layout :: aviso}"></aside>
+
+    <section class="resumo-macros">
+        <div><span class="rotulo">Calorias</span>
+            <b th:text="${plano.kcal()}">0</b><small th:text="'meta ' + ${plano.meta().calorias()}"></small></div>
+        <div><span class="rotulo">Proteína</span>
+            <b th:text="${plano.proteina()} + ' g'">0</b><small th:text="'meta ' + ${plano.meta().proteinaG()} + ' g'"></small></div>
+        <div><span class="rotulo">Carboidrato</span>
+            <b th:text="${plano.carboidrato()} + ' g'">0</b><small th:text="'meta ' + ${plano.meta().carboidratoG()} + ' g'"></small></div>
+        <div><span class="rotulo">Gordura</span>
+            <b th:text="${plano.gordura()} + ' g'">0</b><small th:text="'meta ' + ${plano.meta().gorduraG()} + ' g'"></small></div>
+    </section>
+
+    <ul class="observacoes" th:unless="${#lists.isEmpty(plano.observacoes())}">
+        <li th:each="o : ${plano.observacoes()}" th:text="${o}"></li>
+    </ul>
+
+    <article class="refeicao" th:each="r : ${plano.refeicoes()}">
+        <header>
+            <h2 th:text="${r.tipo().rotulo()}">Refeição</h2>
+            <span class="kcal" th:text="${r.kcal()} + ' kcal'"></span>
+        </header>
+        <p th:if="${#lists.isEmpty(r.itens())}" class="vazio">Sem opções com as suas restrições. Converse com um nutricionista.</p>
+        <ul>
+            <li th:each="i : ${r.itens()}">
+                <span class="nome" th:text="${i.alimento().nome()}">Alimento</span>
+                <span class="qtd">
+                    <b th:text="${i.gramas()} + ' g'"></b>
+                    <small th:unless="${#strings.isEmpty(i.medidaCaseira())}" th:text="'≈ ' + ${i.medidaCaseira()}"></small>
+                </span>
+            </li>
+        </ul>
+    </article>
+
+    <a class="botao" th:href="@{/dieta(v=${variacao + 1})}">Gerar outra sugestão</a>
+
+    <section class="bloco" th:unless="${#lists.isEmpty(plano.suplementos())}">
+        <h2>Suplementação (informativo)</h2>
+        <ul>
+            <li th:each="s : ${plano.suplementos()}" th:text="${s}"></li>
+        </ul>
+        <p class="sub">Não tome suplementos sem orientação de nutricionista ou médico.</p>
+    </section>
+</main>
+<footer th:replace="~{layout :: rodape}"></footer>
+</body>
+</html>
